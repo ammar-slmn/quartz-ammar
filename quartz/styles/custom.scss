@@ -168,6 +168,32 @@ body:is([data-slug="index"], [data-slug="writing/index"]) article a[href],
 .page-footer a {
   --link-ink: var(--site-ink);
 }
+body[data-slug="index"] article > ul:first-of-type {
+  padding-inline-start: 2ch;
+
+  > li::marker {
+    content: "- ";
+  }
+
+  > li + li {
+    margin-block-start: 6px;
+  }
+
+  li > p:first-child {
+    margin-block: 0;
+  }
+
+  ul {
+    --site-text-size: 13px;
+    color: color-mix(in srgb, var(--site-ink) 78%, transparent);
+    margin-block: 0;
+    padding-inline-start: 0;
+
+    > li::marker {
+      content: "";
+    }
+  }
+}
 article :is(pre, code, kbd, samp) {
   font-family: inherit;
 }

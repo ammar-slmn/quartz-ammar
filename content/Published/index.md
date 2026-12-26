@@ -9,12 +9,11 @@ I'm interested in databases, high performance computing and AI infrastructure.
 ## Experience
 - Forward Deployed Engineer @ [Scale AI](https://scale.com/global-public-sector)
 	- Building AI systems for the world's most important decisions. 
-	- I work out of King's Cross with the other big dogs. 
 - Software Engineer @ HubSpot 
-	- Built ingestion and database infrastructure to help move HubSpot’s analytics and search workloads from Snowflake -> Apache Doris.
+	- Built ingestion and database infrastructure to help move HubSpot’s query workload's from Snowflake & ElasticSearch -> Apache Doris.
 - Software Engineering Co-Op @ HubSpot 
 	- Intern working on HubSpot's partner product group.
-- SWE Intern + Contractor @ GWC 
+- Software Engineer Intern + Contractor @ GWC 
 	- Building ingestion infrastructure for enterprise logistics platforms. 
 ## Writing
 [[writing/index|Browse my writing]]

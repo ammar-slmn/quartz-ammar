@@ -149,22 +149,18 @@ async function startWatching(
   })
 
   const changes: ChangeEvent[] = []
+  function queueChange(fp: string, type: ChangeEvent["type"]) {
+    // Match the POSIX relative paths used as contentMap keys, including on Windows.
+    const path = toPosixPath(fp) as FilePath
+    if (buildData.ignored(path)) return
+    changes.push({ path, type })
+    void rebuild(changes, clientRefresh, buildData)
+  }
+
   watcher
-    .on("add", (fp) => {
-      if (buildData.ignored(fp)) return
-      changes.push({ path: fp as FilePath, type: "add" })
-      void rebuild(changes, clientRefresh, buildData)
-    })
-    .on("change", (fp) => {
-      if (buildData.ignored(fp)) return
-      changes.push({ path: fp as FilePath, type: "change" })
-      void rebuild(changes, clientRefresh, buildData)
-    })
-    .on("unlink", (fp) => {
-      if (buildData.ignored(fp)) return
-      changes.push({ path: fp as FilePath, type: "delete" })
-      void rebuild(changes, clientRefresh, buildData)
-    })
+    .on("add", (fp) => queueChange(fp, "add"))
+    .on("change", (fp) => queueChange(fp, "change"))
+    .on("unlink", (fp) => queueChange(fp, "delete"))
 
   return async () => {
     await watcher.close()

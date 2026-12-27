@@ -13,6 +13,7 @@ import {
   joinSegments,
   pathToRoot,
   simplifySlug,
+  slugifyFilePath,
 } from "../../util/path"
 import { defaultListPageLayout, sharedPageComponents } from "../../../quartz.layout"
 import { FolderContent } from "../../components"
@@ -152,8 +153,9 @@ export const FolderPage: QuartzEmitterPlugin<Partial<FolderPageOptions>> = (user
       // Find all folders that need to be updated based on changed files
       const affectedFolders: Set<SimpleSlug> = new Set()
       for (const changeEvent of changeEvents) {
-        if (!changeEvent.file) continue
-        const slug = changeEvent.file.data.slug!
+        // Deleted notes are already gone from the content map.
+        if (!changeEvent.file && !changeEvent.path.endsWith(".md")) continue
+        const slug = changeEvent.file?.data.slug ?? slugifyFilePath(changeEvent.path)
         const folders = _getFolders(slug).filter(
           (folderName) => folderName !== "." && folderName !== "tags",
         )

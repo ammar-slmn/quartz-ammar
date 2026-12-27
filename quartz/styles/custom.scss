@@ -56,6 +56,15 @@ body * {
   margin-inline: auto;
   overflow-wrap: anywhere;
 }
+body[data-slug^="writing/"]:not([data-slug$="/index"]) {
+  #quartz-root {
+    max-width: 76ch;
+  }
+
+  article > p + p {
+    margin-top: 16px;
+  }
+}
 @media (max-width: 560px) {
   body {
     padding-inline: 20px;
@@ -131,14 +140,9 @@ a[role="anchor"] {
   gap: 1ch;
   padding-block: 3px;
 }
-.post-meta {
-  --site-text-size: 13px;
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 1ch;
+.chapter-list time {
+  margin-inline-start: auto;
   color: color-mix(in srgb, var(--site-ink) 75%, transparent);
-}
-.post-meta time {
   white-space: nowrap;
 }
 .chapter {
@@ -218,10 +222,12 @@ article table {
   display: block;
   overflow-x: auto;
 }
+article > pre,
 article figure[data-rehype-pretty-code-figure] {
-  margin: 24px 0;
+  margin: 0;
   line-height: 24px;
-
+}
+article figure[data-rehype-pretty-code-figure] {
   &::before,
   &::after {
     content: "\0060\0060\0060";
@@ -234,7 +240,6 @@ article :is(h1, h2, h3, h4, h5, h6) + :is(p, ul, ol, pre, figure[data-rehype-pre
 }
 article pre {
   position: relative;
-  margin: 0;
   padding: 0;
   font-size: inherit;
   line-height: inherit;
@@ -243,6 +248,7 @@ article pre {
   color: light-dark(#24292e, #c9d1d9);
   background: transparent;
 }
+article figure pre { margin: 0; }
 article pre code { grid-template-columns: minmax(0, 1fr); }
 article code span[style*="--shiki-"] {
   color: light-dark(var(--shiki-light), var(--shiki-dark));

@@ -131,6 +131,11 @@ a[role="anchor"] {
   gap: 1ch;
   padding-block: 3px;
 }
+.chapter-list time {
+  color: var(--site-gray);
+  white-space: nowrap;
+  margin-inline-end: 1ch;
+}
 .chapter {
   color: var(--site-gray);
   min-width: 2ch;

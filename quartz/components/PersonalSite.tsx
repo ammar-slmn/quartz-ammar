@@ -1,6 +1,7 @@
 import type { Root } from "hast"
 import { Content } from "./index"
 import { QuartzComponentProps } from "./types"
+import type { QuartzPluginData } from "../plugins/vfile"
 import { FullSlug, resolveRelative } from "../util/path"
 
 const Markdown = Content()
@@ -55,6 +56,14 @@ function chapter(value: unknown) {
   return Number.isInteger(n) && n > 0 ? n : undefined
 }
 
+function postDate(note: QuartzPluginData) {
+  const raw = note.frontmatter?.published ?? note.frontmatter?.created
+  if (!raw) return ""
+  if (typeof raw === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw
+  const date = note.frontmatter?.published ? note.dates?.published : note.dates?.created
+  return date?.toISOString().slice(0, 10) ?? ""
+}
+
 export function WritingFolder(props: QuartzComponentProps) {
   const { fileData, allFiles } = props
   const slug = fileData.slug!
@@ -72,16 +81,19 @@ export function WritingFolder(props: QuartzComponentProps) {
   return (
     <>
       <Markdown {...props} />
+      {slug === writing && notes.length === 0 && <p>No posts yet.</p>}
       {Array.from(groups.keys())
         .sort()
         .map((folder) => {
+          const standalone = folder === "writing/"
           const title =
             allFiles.find((file) => file.slug === folder + "index")?.frontmatter?.title ??
             folder.slice(0, -1).split("/").pop()?.replaceAll("-", " ")
           const entries = groups.get(folder)!.sort((a, b) => {
-            const order =
-              (chapter(a.frontmatter?.chapter) ?? Infinity) -
-              (chapter(b.frontmatter?.chapter) ?? Infinity)
+            const order = standalone
+              ? postDate(b).localeCompare(postDate(a))
+              : (chapter(a.frontmatter?.chapter) ?? Infinity) -
+                (chapter(b.frontmatter?.chapter) ?? Infinity)
             return order || (a.frontmatter?.title ?? "").localeCompare(b.frontmatter?.title ?? "")
           })
           return (
@@ -89,9 +101,11 @@ export function WritingFolder(props: QuartzComponentProps) {
               {folder !== prefix && <h2 class="collection-title">{title}</h2>}
               <ul class="chapter-list">
                 {entries.map((note) => {
-                  const number = chapter(note.frontmatter?.chapter)
+                  const date = standalone && postDate(note)
+                  const number = !standalone && chapter(note.frontmatter?.chapter)
                   return (
                     <li key={note.slug}>
+                      {date && <time dateTime={date}>{date}</time>}
                       {number && <span class="chapter">{String(number).padStart(2, "0")}</span>}
                       <a href={resolveRelative(slug, note.slug!)}>{note.frontmatter?.title}</a>
                     </li>

@@ -131,10 +131,15 @@ a[role="anchor"] {
   gap: 1ch;
   padding-block: 3px;
 }
-.chapter-list time {
-  color: var(--site-gray);
+.post-meta {
+  --site-text-size: 13px;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1ch;
+  color: color-mix(in srgb, var(--site-ink) 75%, transparent);
+}
+.post-meta time {
   white-space: nowrap;
-  margin-inline-end: 1ch;
 }
 .chapter {
   color: var(--site-gray);
